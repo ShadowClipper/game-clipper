@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Clipper</title>
+<meta name="description" content="Free Windows app that records and clips only your game - overlays like Crosshair X and Discord stay out. Instant replay up to 20 minutes, pick your sounds, push to talk.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0b14;--bg2:#13121f;--card:#1a1829;--line:#2b2840;--ink:#f1effa;--dim:#a6a2bd;--faint:#6d6886;--acc:#6f54f5;--acc2:#8b75ff;--red:#ef4444;--grn:#22c55e;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;padding:15px 26px;border-radius:14px;font-size:17px;min-height:48px}
+.btn:hover{background:var(--acc2)}.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}.ghost:hover{background:var(--card)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:9;background:rgba(12,11,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px Sora,sans-serif;text-decoration:none;margin-right:auto}
+.logo img{width:32px;height:32px;border-radius:8px}
+nav .links a{color:var(--dim);text-decoration:none;font-weight:500;margin-left:18px}
+nav .links a:hover{color:var(--ink)}
+nav .btn{padding:9px 16px;font-size:15px;min-height:40px;border-radius:10px}
+@media(max-width:700px){nav .links{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img src="icon.png" alt="">Game Clipper</a>
+  <div class="links"><a href="#features">Features</a><a href="#setup">Setup</a><a href="#faq">FAQ</a></div>
+  <a class="btn dl" href="#download">Download</a>
+</div></nav>
+
+<style>
+.hero{background:radial-gradient(1200px 520px at 75% 10%,#231b5c 0%,transparent 60%),var(--bg);padding:64px 0 72px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:center}
+.hero h1{font-size:clamp(36px,4.4vw,52px)}
+.hero p.lead{color:var(--dim);font-size:19px;margin:20px 0 30px;max-width:30em}
+.meta{color:var(--faint);font-size:14px;margin-top:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding-top:40px}}
+/* app mock */
+.app{background:#0e1014;border:1px solid #2a2f3a;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(111,84,245,.15);overflow:hidden;font:12px/1.4 "Segoe UI",Inter,sans-serif}
+.tb{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#15171d;color:#cfd2da;font-size:12px}
+.tb img{width:16px;height:16px;border-radius:4px}.tb span:last-child{margin-left:auto;letter-spacing:12px;color:#7d8290}
+.ab{padding:14px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px}
+.hd{grid-column:1/-1;display:flex;align-items:center;gap:8px;font:700 16px "Segoe UI",Inter,sans-serif}
+.hd .m{color:#7c5cff;font-size:18px}.pill{margin-left:auto;background:#1f232c;border-radius:12px;padding:4px 10px;font-size:11px;font-weight:700;color:#ef4444}
+.cd{background:#171a21;border:1px solid #2a2f3a;border-radius:12px;padding:11px;margin-bottom:10px}
+.cd h4{margin:0 0 8px;font-size:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#1f232c;border-radius:8px;padding:3px;font-weight:700;font-size:11px;text-align:center}
+.seg b{background:#7c5cff;border-radius:6px;padding:5px}.seg i{font-style:normal;padding:5px;color:#9aa1ae}
+.sel{margin-top:8px;background:#1f232c;border-radius:8px;padding:7px 9px;color:#e8e8ec;display:flex}.sel::after{content:"\25BE";margin-left:auto;color:#9aa1ae}
+.bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.bt div{border-radius:10px;padding:13px 6px;text-align:center;font-weight:700;font-size:12px;color:#fff}
+.rec{background:#7f1d1d}.clp{background:#7c5cff}
+.row{display:flex;align-items:center;gap:8px;background:#1f232c;border-radius:9px;padding:7px 9px;margin-top:6px}
+.sw{width:26px;height:14px;border-radius:7px;background:#3a3f4b;position:relative;flex:none}.sw.on{background:#7c5cff}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#eceef3}.sw.on::after{left:14px}
+.row em{font-style:normal;font-weight:600}.row small{color:#5d6472;display:block;font-size:10px}
+.sl{margin-left:auto;width:70px;height:4px;border-radius:2px;background:linear-gradient(90deg,#7c5cff var(--v,50%),#2a2f3a 0)}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 0 34px}.chips span{border:1px solid #7c5cff;background:#2c2550;border-radius:10px;padding:2px 8px;font-size:10px;font-weight:700}
+.chips span.add{border-color:#2a2f3a;background:#2a2f3a}
+.kv{display:flex;justify-content:space-between;color:#9aa1ae;margin-top:5px}.kv b{color:#e8e8ec}
+.mocknote{color:var(--faint);font-size:12px;margin-top:10px;text-align:center}
+@media(max-width:520px){.ab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Clip just the game.<br>Nothing on top of it.</h1>
+    <p class="lead">Game Clipper records only your game window, so Crosshair X, Discord and stat overlays never end up in your videos. Instant replay, your choice of sounds, and push to talk that only records you when you're talking.</p>
+    <div class="cta"><a class="btn dl" href="#download">&#11015;&nbsp; Download for Windows</a><a class="btn ghost" href="#features">See features</a></div>
+    <div class="meta">Free &middot; Windows 10 (2004+) or 11 &middot; under 1 MB</div>
+  </div>
+  <div>
+    <div class="app" aria-label="Game Clipper app window">
+      <div class="tb"><img src="icon.png" alt=""><span>Game Clipper</span><span>&#8211; &#9633; &#10005;</span></div>
+      <div class="ab">
+        <div class="hd"><span class="m">&#9673;</span>Game Clipper<span class="pill">&#9679; REC 0:02:41</span></div>
+        <div>
+          <div class="cd"><h4>What to capture</h4>
+            <div class="seg"><b>Game window</b><i>Whole screen</i></div>
+            <div class="sel">FiveM &nbsp;-&nbsp; GTAProcess.exe</div>
+          </div>
+          <div class="bt"><div class="rec">&#9632; Stop Recording</div><div class="clp">&#9986; Save Clip (1m)</div></div>
+          <div class="cd"><h4>Settings</h4>
+            <div class="kv"><span>Instant replay</span><b>On</b></div>
+            <div class="kv"><span>Clip length</span><b>1m</b></div>
+            <div class="kv"><span>Hotkeys</span><b>Alt + F9 &nbsp;&middot;&nbsp; Alt + F10</b></div>
+          </div>
+        </div>
+        <div class="cd"><h4>Sounds in your clips</h4>
+          <div class="row"><span class="sw on"></span><div><em>Game sound</em><small>Only the game you picked</small></div><span class="sl" style="--v:50%"></span></div>
+          <div class="row"><span class="sw on"></span><div><em>Microphone</em><small>HyperX QuadCast S</small></div><span class="sl" style="--v:60%"></span></div>
+          <div class="chips"><span>Mouse 4 &times;</span><span>Caps Lock &times;</span><span class="add">+ Add key</span></div>
+          <div class="row"><span class="sw"></span><div><em>PC sound</em><small>Headset Earphone</small></div><span class="sl" style="--v:50%"></span></div>
+          <div class="row"><span class="sw on"></span><div><em>Discord</em><small>discord.exe</small></div><span class="sl" style="--v:35%"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="mocknote">The Game Clipper window (example settings)</div>
+  </div>
+</div></header>
+
+<style>
+.sec{padding:80px 0}
+.sec h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:12px}
+.sub{color:var(--dim);font-size:18px;max-width:40em;margin:0 0 40px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.f{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:24px}
+.f .ic{width:44px;height:44px;border-radius:12px;background:#231d4d;display:grid;place-items:center;margin-bottom:16px}
+.f .ic svg{width:24px;height:24px;stroke:var(--acc2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f h3{font-size:19px;margin-bottom:8px}.f p{color:var(--dim);margin:0;font-size:15.5px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.sec{padding:56px 0}}
+</style>
+<section class="sec" id="features"><div class="wrap">
+  <h2>Everything a clipper should do</h2>
+  <p class="sub">Built for people who play with overlays, voice chat and radios, and want clips that look and sound clean.</p>
+  <div class="grid" id="feat"></div>
+</div></section>
+
+<style>
+.steps{background:var(--bg2);border-block:1px solid var(--line)}
+.st{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
+.st div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;position:relative}
+.st b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);font:700 15px Sora,sans-serif;margin-bottom:12px}
+.st h3{font-size:16.5px;margin-bottom:6px}.st p{margin:0;color:var(--dim);font-size:14.5px}
+@media(max-width:1000px){.st{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.st{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec steps" id="setup"><div class="wrap">
+  <h2>Set up in two minutes</h2>
+  <p class="sub">No installer wizard. Unzip it and open it, and it gets what it needs.</p>
+  <div class="st" id="steps"></div>
+</div></section>
+
+<style>
+.dlband{background:linear-gradient(135deg,#4a33d6,#6f54f5);padding:72px 0;text-align:center}
+.dlband img{width:84px;height:84px;border-radius:20px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.dlband h2{font-size:clamp(30px,4vw,46px);margin:18px 0 10px}
+.dlband p{color:#e6e1ff;margin:0 auto 26px;max-width:34em}
+.dlband .btn{background:#fff;color:#2b1d8f;font-size:18px;padding:17px 30px}
+.dlband .btn:hover{background:#efeaff}
+.dlband .meta{color:#d8d0ff}
+.req{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin-top:22px;color:#efeaff;font-size:14.5px}
+</style>
+<section class="dlband" id="download"><div class="wrap">
+  <img src="icon.png" alt="Game Clipper icon">
+  <h2>Download Game Clipper</h2>
+  <p>A small zip with the app and a how-to guide. On first launch it offers to download FFmpeg, the free video engine it records with.</p>
+  <a class="btn dl" id="dlbtn" href="https://github.com/ShadowClipper/game-clipper/releases/latest/download/GameClipper.zip">&#11015;&nbsp; Download for Windows</a>
+  <div class="meta" style="margin-top:14px">Free &middot; under 1 MB &middot; <a href="https://github.com/ShadowClipper/game-clipper/releases">all versions</a></div>
+  <div class="req"><span>Windows 10 (2004+) or 11</span><span>Python 3 (it offers to install it)</span><span>NVIDIA, AMD or Intel GPU recommended</span></div>
+</div></section>
+
+<style>
+.faq details{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:12px}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;padding:14px 0;list-style:none;display:flex;gap:12px}
+.faq summary::after{content:"+";margin-left:auto;color:var(--acc2);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"\2013"}
+.faq details p{color:var(--dim);margin:0 0 16px}
+.faq{max-width:860px}
+</style>
+<section class="sec" id="faq"><div class="wrap faq">
+  <h2>Questions</h2>
+  <p class="sub">Answers to the things people usually ask first.</p>
+  <div id="qa"></div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--faint);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+footer .logo{font-size:16px;color:var(--ink);margin-right:auto}
+footer .logo img{width:24px;height:24px}
+</style>
+<footer><div class="wrap">
+  <span class="logo"><img src="icon.png" alt="">Game Clipper by Shadow</span>
+  <span>Records with <a href="https://ffmpeg.org">FFmpeg</a> (GPL v3, <a href="https://github.com/BtbN/FFmpeg-Builds">build</a>)</span>
+  <a href="https://github.com/ShadowClipper/game-clipper">Source on GitHub</a>
+</div></footer>
+
+<script>
+{
+const I={
+ win:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 9l3 3-3 3"/>',
+ rep:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/><path d="M12 7v5l3 2"/>',
+ snd:'<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ gpu:'<rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 10h3M15 14h3M6 17v2M18 17v2"/>',
+ key:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>'
+};
+const F=[
+ ['win','Only the game','Pick your game window and only the game is recorded. Crosshair X, Discord, FPS counters and stat overlays stay out. Or record a whole screen.'],
+ ['rep','Instant replay up to 20 min','Keep the last 10 seconds to 20 minutes ready, and save it with one hotkey after something happens. Or record start to stop.'],
+ ['snd','Pick every sound','Game sound only, Discord, Spotify, your browser, all PC sound from any output, or any mix of them, each with its own volume.'],
+ ['mic','Push to talk, any keys','Choose your mic, then add as many talk keys as you use, such as voice plus radio. Your mic only goes in the clip while one is held.'],
+ ['gpu','Light on your PC','Encodes on your graphics card (NVIDIA NVENC, AMD or Intel) at 30, 60 or 120 FPS and runs at low priority beside your game.'],
+ ['key','Your hotkeys','Defaults are Alt+F9 to record and Alt+F10 to clip. Change them to any combo, and they work while you play.']
+];
+document.getElementById('feat').innerHTML=F.map(f=>`<div class="f"><div class="ic"><svg viewBox="0 0 24 24">${I[f[0]]}</svg></div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
+const S=[
+ ['Download','Get the zip above and unzip it anywhere, for example your Desktop.'],
+ ['Open it','Double-click Game Clipper.exe. If Windows says it protected your PC, click More info, then Run anyway.'],
+ ['First run','It offers to get Python and FFmpeg if you don’t have them. Click Yes and wait until it says Idle.'],
+ ['Pick your game','Choose the game window (or a screen) and switch on the sounds you want.'],
+ ['Play','Turn on Instant replay and press Alt+F10 after a great moment. Clips land in Videos\\Game Clipper.']
+];
+document.getElementById('steps').innerHTML=S.map((s,i)=>`<div><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+const Q=[
+ ['Why does Windows say it "protected your PC"?','Game Clipper is new and not signed with a paid certificate, so SmartScreen warns about it. Click More info, then Run anyway. The app is under 1 MB and only records what you choose.'],
+ ['Will it hurt my FPS?','It records on your graphics card’s video encoder, a separate part of the chip from the one that renders your game, and runs at low priority, so it\u2019s built to stay out of your game\u2019s way. For the lightest load, pick 60 FPS or 30 FPS.'],
+ ['Why doesn’t my overlay show up in clips?','That’s the point. Game Clipper captures the game window itself, not the screen on top of it. To include overlays, choose Whole screen instead.'],
+ ['My game isn’t in the list','Press the refresh arrow after the game is open. Borderless or windowed fullscreen works best. If a game won’t capture, use Whole screen.'],
+ ['What does it need?','Windows 10 version 2004 or newer, or Windows 11, plus Python 3 and FFmpeg. The app offers to install both the first time.'],
+ ['How much space do clips use?','A minute of 1080p60 is roughly 150 to 300 MB. While Instant replay is on, it keeps your chosen clip length in a temporary folder, so 20-minute replay can use several GB.'],
+ ['Where are my clips?','In Videos\\Game Clipper. The Open clips folder button at the top of the app takes you there.']
+];
+document.getElementById('qa').innerHTML=Q.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
