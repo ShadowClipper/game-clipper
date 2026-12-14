@@ -265,6 +265,7 @@ class App:
         self.build_sound_card()
 
         r.protocol("WM_DELETE_WINDOW", self.on_close)
+        r.report_callback_exception = self.on_callback_error
 
         prob = self.eng.problem()
         if prob:
@@ -308,6 +309,14 @@ class App:
             self.write_log("Hotkey not changed.")
         self.hk_btns[key].configure(text=hotkey_label(self.cfg[key]), fg_color="#2c2550")
         self.hotkeys.reload()
+
+    def on_callback_error(self, exc, val, tb):
+        err = "".join(traceback.format_exception(exc, val, tb))
+        try:
+            (APP_DIR / "clipper_error.txt").write_text(err, encoding="utf-8")
+        except Exception:
+            pass
+        self.write_log(f"Something went wrong: {val}")
 
     def set_icon(self):
         if os.name == "nt" and ICON_PATH.exists():
@@ -899,10 +908,25 @@ class App:
         threading.Thread(target=work, daemon=True).start()
 
     def open_folder(self):
-        p = Path(os.path.expandvars(os.path.expanduser(self.cfg["save_folder"])))
-        p.mkdir(parents=True, exist_ok=True)
-        if os.name == "nt":
-            os.startfile(str(p))
+        try:
+            p = Path(os.path.expandvars(os.path.expanduser(self.cfg["save_folder"])))
+            p.mkdir(parents=True, exist_ok=True)
+        except Exception as e:
+            self.write_log(f"Could not open the clips folder: {e}")
+            return
+        self.write_log(f"Opening {p}")
+        if os.name != "nt":
+            return
+        try:
+            import ctypes
+            import subprocess
+            ctypes.windll.user32.AllowSetForegroundWindow(-1)   # let Explorer come to the front
+            subprocess.Popen(["explorer.exe", str(p)], close_fds=True)
+        except Exception:
+            try:
+                os.startfile(str(p))
+            except Exception as e:
+                self.write_log(f"Could not open the clips folder: {e}")
 
     # ================================================================ loop
     def poll(self):
